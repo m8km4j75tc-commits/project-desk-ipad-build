@@ -1,259 +1,118 @@
-<div align="center">
+# 项目工作台 · iPad 版（2.2）
 
-# AetherLink
+把现有的“项目工作台”包装成 iPad 上可安装的 App。界面和数据格式复用 2.2 版本，数据存在 iPad 本地，资料文件复制进 App 沙盒。
 
-**A Cross-Platform AI Assistant Application**
+- 技术：Capacitor 7 + WKWebView
+- 数据：App 沙盒里的 `data.json`，支持导入/导出
+- 资料：图片/文字可直接预览，其他格式用系统 App 打开
+- 安装：GitHub Actions 构建未签名 IPA → Windows AltStore 免费签名 → iPad
+- 同步：**手动导入/导出**（免费签名不支持 iCloud 自动同步）
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/1600822305/CS-LLM-house)
-[![Version](https://img.shields.io/badge/version-0.6.5-blue.svg?style=flat-square)](https://github.com/1600822305/AetherLink/releases)
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-important.svg?style=flat-square&logo=gnu)](https://www.gnu.org/licenses/agpl-3.0)
-[![License: Commercial](https://img.shields.io/badge/License-Commercial-blue.svg?style=flat-square)](mailto:1600822305@qq.com?subject=AetherLink%20Commercial%20License%20Inquiry)
+## 目录
 
-[English](#english) | [中文](#中文)
-
-</div>
-
----
-
-<a name="english"></a>
-
-## Overview
-
-AetherLink is a modern cross-platform AI assistant application built with cutting-edge web technologies. It supports multiple AI providers (OpenAI, Google Gemini, Anthropic Claude, Grok, SiliconFlow, Volcengine, etc.) and delivers a seamless conversational experience across Android, iOS, and Desktop platforms.
-
-## Key Features
-
-- **Multi-Model Support** — OpenAI, Claude, Gemini, Grok, SiliconFlow, Volcengine, and custom API endpoints
-- **Voice Interaction** — Speech recognition (Whisper, Capacitor, Web Speech API) + TTS (Azure, OpenAI, SiliconFlow)
-- **MCP Tools Integration** — Model Context Protocol for extended AI capabilities
-- **Knowledge Base** — Document upload, semantic search, and intelligent retrieval
-- **Cross-Platform** — Capacitor (Android/iOS) + Tauri (Desktop) dual-framework support
-- **AI Thinking Process** — Visualize model reasoning with thinking time display
-- **Code Highlighting** — Shiki-powered syntax highlighting for 100+ languages
-
-## Tech Stack
-
-| Category | Technologies |
-|----------|-------------|
-| **Frontend** | React 19, TypeScript 5.9, Material UI 7 |
-| **Build** | Vite 8, SWC Compiler |
-| **Mobile** | Capacitor 8, Tauri 2 |
-| **State** | Redux Toolkit 2.8, Zustand |
-| **Storage** | IndexedDB (Dexie), LocalStorage |
-| **Styling** | Tailwind CSS, Emotion |
-| **AI SDK** | Vercel AI SDK, OpenAI SDK |
-
-## Quick Start
-
-### Prerequisites
-
-- **Node.js** ≥ 22.0.0
-- **npm** ≥ 10.0.0 or **Yarn** 1.22+
-- **Android Studio** (for Android development)
-- **Xcode** (for iOS development, macOS only)
-- **Rust** (for Tauri desktop builds)
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/1600822305/AetherLink.git
-cd AetherLink
-
-# Install dependencies
-npm install
-# or
-yarn install
-
-# Start development server
-npm run dev
+```
+www/                前端页面（来自 2.2）
+ios/                Capacitor 生成的 Xcode 工程
+.github/workflows/  GitHub Actions 构建未签名 IPA
 ```
 
-### Build Commands
+## 一、准备账号和工具
 
-```bash
-# Web build
-npm run build                # Fast build (recommended)
-npm run build:ultra          # Full build with type checking
+1. 注册一个 GitHub 账号：https://github.com
+2. Windows 安装：
+   - iTunes（Apple 官网版，不要用 Microsoft Store 版）
+   - iCloud for Windows（Apple 官网版）
+   - AltServer：https://altstore.io
+3. iPad 安装：
+   - AltStore（通过 AltServer 安装，不是 App Store）
+   - 设置 → 隐私与安全性 → 开发者模式 → 打开（会重启）
+4. 在电脑上安装 GitHub Desktop（可选，但最省事）：https://desktop.github.com
 
-# Mobile (Capacitor)
-npm run build:android        # Build and sync to Android
-npm run build:ios            # Build and sync to iOS
+## 二、把代码放到 GitHub
 
-# Desktop (Tauri)
-npm run build:tauri          # Build desktop application
-npm run build:tauri-android  # Build Android via Tauri
-```
+1. 打开 GitHub Desktop → File → Add local repository
+2. 选择这个「项目工作台-iPad版」文件夹
+   - 如果提示“不是 Git 仓库”，点“create a repository”，在当前文件夹初始化即可
+3. 点 “Publish repository”
+   - 建议选 **Private**；如果选 Public，代码公开，但你的项目数据不在代码里
+4. 发布后打开 GitHub 网页 → 仓库 → Actions
+5. 左侧选 “Build unsigned iPad IPA” → Run workflow
+6. 等 5–15 分钟，进入这次运行，下载 artifact `ProjectDesk-unsigned-ipa`
+7. 解压得到 `ProjectDesk-unsigned.ipa`
 
-### Mobile Development
+> 如果不用 GitHub Desktop，也可以安装 Git 后用命令行 push。
 
-```bash
-# Android
-npm run build:android
-npx cap open android
+## 三、用 AltStore 安装到 iPad
 
-# iOS (macOS only)
-npm run build:ios
-npx cap open ios
-```
+1. Windows 上打开 AltServer（托盘图标）
+2. iPad 用 USB 连电脑，或和电脑连同一个 Wi-Fi；iPad 上点“信任此电脑”
+3. AltServer 托盘菜单 → Install AltStore → 选择你的 iPad
+4. 输入你的免费 Apple ID 和密码
+5. iPad 上打开 AltStore，完成登录
+6. 把 `ProjectDesk-unsigned.ipa` 放到 iPad 的“文件”App（AirDrop 或 iCloud Drive 均可）
+7. AltStore → My Apps → 左上角 + → 选择这个 IPA → 安装
+8. 首次打开如果提示“未受信任的开发者”：
+   - 设置 → 通用 → VPN 与设备管理 → 信任你的 Apple ID
+9. 打开「项目工作台」
 
-## Configuration
+免费 Apple ID 的有效期是 **7 天**。到期前：
 
-### Environment Variables
+- 电脑开着 AltServer
+- iPad 和电脑在同一 Wi-Fi
+- AltStore → My Apps → Refresh
 
-Create a `.env.local` file in the project root:
+数据一般会在刷新后保留，但仍建议定期导出备份。
 
-```env
-# Optional: CORS proxy for development
-VITE_CORS_PROXY_URL=http://localhost:8080
-```
+## 四、把电脑上的数据搬到 iPad
 
-### API Keys
+1. 在电脑工作台：设置与备份 → 导出，得到 `data.json`
+2. 用 AirDrop、iCloud Drive 或“文件”App 把它放到 iPad
+3. iPad 首次打开 App，会弹出「把工作台搬到 iPad」
+4. 点「选择 data.json」→ 选这个文件 → 确认导入
+5. 项目、阶段、记录、目标的 ID 原样保留
 
-API keys are configured within the application settings. Navigate to **Settings > Model Providers** to add your API credentials for each provider.
+以后电脑上又更新了数据：
 
-## Documentation
+- 电脑导出 `data.json` → iPad 设置与备份 → 导入
+- 或者 iPad 导出 → 电脑导入
+- 导入前 App 会保存当前数据的备份；电脑上的原文件不会被改动
 
-- [Contributing Guide](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
-- [License](LICENSE)
+## 五、资料文件
 
-## Community
+- 项目页 →「资料 N」→「添加文件」
+- 文件会复制进 iPad 的 App 沙盒，原文件留在原处
+- 图片、txt/md/json/csv 等文字文件可直接预览
+- PDF、Word、Excel 等通过系统分享面板打开（不是 App 内嵌预览）
+- 单个文件上限 **50MB**；超过会提示未添加
+- 移除只从项目移除，App 内的副本会保留（后续版本可做清理）
 
-- **QQ Group**: [930126592](http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=V-b46WoBNLIM4oc34JMULwoyJ3hyrKac&authKey=q%2FSwCcxda4e55ygtwp3h9adQXhqBLZ9wJdvM0QxTjXQkbxAa2tHoraOGy2fiibyY&noverify=0&group_code=930126592)
-- **Issues**: [GitHub Issues](https://github.com/1600822305/AetherLink/issues)
+## 六、当前限制
 
----
+- **没有 iCloud 自动同步**：免费侧载没有 iCloud 权限；只能手动导入/导出
+- **7 天续签**：免费 Apple ID 的限制；想省事需要 Apple Developer Program（99 美元/年），改用 TestFlight
+- **没有原生推送提醒**：App 开着时才会检查提醒；关了不会推送
+- **文件不是原路径镜像**：iPad 上看到的是复制进 App 的文件
+- **不是 App Store 分发包**：未签名 IPA，需要 AltStore 签名安装
 
-<a name="中文"></a>
+## 七、以后想升级
 
-## 项目简介
+- 有开发者账号后：把 GitHub Actions 的构建改成带签名，上传 TestFlight；再补 iCloud/CloudKit 自动同步
+- 没有开发者账号但不想 7 天续签：只能考虑 PWA（需要一台常开的电脑做服务）或换回远程桌面
 
-AetherLink 是一款基于现代 Web 技术构建的跨平台 AI 助手应用。支持多种 AI 服务商（OpenAI、Google Gemini、Anthropic Claude、Grok、硅基流动、火山方舟等），在 Android、iOS 和桌面端提供流畅的对话体验。
+## 八、常见问题
 
-## 核心功能
+**Actions 构建失败，pod install 报错**
+- 在 workflow 里把 `pod install` 改成 `pod repo update && pod install`
+- 确认 macOS runner 的 Xcode 是 16.x
 
-- **多模型支持** — OpenAI、Claude、Gemini、Grok、硅基流动、火山方舟及自定义 API
-- **语音交互** — 语音识别（Whisper、Capacitor、Web Speech API）+ 语音合成（Azure、OpenAI、硅基流动）
-- **MCP 工具集成** — Model Context Protocol 扩展 AI 能力
-- **知识库管理** — 文档上传、语义搜索、智能检索
-- **跨平台部署** — Capacitor（Android/iOS）+ Tauri（桌面端）双框架支持
-- **AI 思考过程** — 可视化模型推理过程和思考时间
-- **代码高亮** — 基于 Shiki 的语法高亮，支持 100+ 编程语言
+**AltStore 安装失败**
+- 确认 iTunes/iCloud 是 Apple 官网版
+- 确认 iPad 已开开发者模式、已信任电脑
+- 换一个 Bundle ID：修改 `ios/App/App.xcodeproj/project.pbxproj` 里的 `com.workdesk.projectdesk`，同时改 `capacitor.config.json`
 
-## 技术栈
+**导入后数据不对**
+- 先导出当前数据备份
+- 确认导入的是电脑上导出的 `data.json`，不是别的 JSON
 
-| 类别 | 技术 |
-|------|------|
-| **前端框架** | React 19、TypeScript 5.9、Material UI 7 |
-| **构建工具** | Vite 8、SWC 编译器 |
-| **移动端** | Capacitor 8、Tauri 2 |
-| **状态管理** | Redux Toolkit 2.8、Zustand |
-| **数据存储** | IndexedDB (Dexie)、LocalStorage |
-| **样式方案** | Tailwind CSS、Emotion |
-| **AI SDK** | Vercel AI SDK、OpenAI SDK |
-
-## 快速开始
-
-### 环境要求
-
-- **Node.js** ≥ 22.0.0
-- **npm** ≥ 10.0.0 或 **Yarn** 1.22+
-- **Android Studio**（Android 开发）
-- **Xcode**（iOS 开发，仅 macOS）
-- **Rust**（Tauri 桌面构建）
-
-### 安装步骤
-
-```bash
-# 克隆仓库
-git clone https://github.com/1600822305/AetherLink.git
-cd AetherLink
-
-# 安装依赖
-npm install
-# 或
-yarn install
-
-# 启动开发服务器
-npm run dev
-```
-
-### 构建命令
-
-```bash
-# Web 构建
-npm run build                # 快速构建（推荐）
-npm run build:ultra          # 完整构建（含类型检查）
-
-# 移动端（Capacitor）
-npm run build:android        # 构建并同步到 Android
-npm run build:ios            # 构建并同步到 iOS
-
-# 桌面端（Tauri）
-npm run build:tauri          # 构建桌面应用
-npm run build:tauri-android  # 通过 Tauri 构建 Android
-```
-
-### 移动端开发
-
-```bash
-# Android
-npm run build:android
-npx cap open android
-
-# iOS（仅 macOS）
-npm run build:ios
-npx cap open ios
-```
-
-## 配置说明
-
-### 环境变量
-
-在项目根目录创建 `.env.local` 文件：
-
-```env
-# 可选：开发环境 CORS 代理
-VITE_CORS_PROXY_URL=http://localhost:8080
-```
-
-### API 密钥
-
-API 密钥在应用内配置。进入 **设置 > 模型服务商** 添加各服务商的 API 凭证。
-
-## 文档
-
-- [贡献指南](CONTRIBUTING.md)
-- [更新日志](CHANGELOG.md)
-- [许可证](LICENSE)
-
-## 社区
-
-- **QQ 群**: [930126592](http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=V-b46WoBNLIM4oc34JMULwoyJ3hyrKac&authKey=q%2FSwCcxda4e55ygtwp3h9adQXhqBLZ9wJdvM0QxTjXQkbxAa2tHoraOGy2fiibyY&noverify=0&group_code=930126592)
-- **问题反馈**: [GitHub Issues](https://github.com/1600822305/AetherLink/issues)
-
----
-
-## License | 许可证
-
-AetherLink uses a **tiered licensing model**:
-
-| User Type | License |
-|-----------|---------|
-| Individuals & teams ≤ 8 | [GNU AGPL v3.0](https://www.gnu.org/licenses/agpl-3.0) |
-| Organizations > 8 people | Commercial License Required |
-
-**Commercial Licensing**: 📧 [1600822305@qq.com](mailto:1600822305@qq.com?subject=AetherLink%20Commercial%20License%20Inquiry)
-
----
-
-## Contributing | 贡献
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-> All contributions are provided under the AGPLv3 license.
+**电脑上原文件移动了**
+- iPad 上看到的是副本，不受影响；电脑版的项目资料会失效

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>项目工作台</title>
+<link rel="stylesheet" href="styles.css" />
+<script>
+  window.__err = null;
+  window.onerror = function (m, s, l, c) { window.__err = m + ' @' + l + ':' + c; };
+</script>
+<link rel="apple-touch-icon" href="assets/logo.png" />
+<meta name="apple-mobile-web-app-title" content="项目工作台" />
+</head>
+<body>
+
+<div class="titlebar">
+  <div class="tb-brand">
+    <img class="tb-logo" src="assets/logo.png" alt="" />
+    <span class="tb-name">项目工作台</span>
+    <span class="tb-ver">2.2</span>
+  </div>
+  <div class="tb-mid">
+    <span id="tbDate" class="tb-date"></span>
+    <span class="tb-dot">·</span>
+    <span id="tbSummary" class="tb-summary">正在读取…</span>
+  </div>
+  <div class="tb-right">
+    <span id="tbSaved" class="tb-saved" title="数据已自动保存到本机">已保存</span>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="rail" id="rail">
+    <div class="rail-top">
+      <div class="rail-stat" data-action="projects-filter" data-k="doing" title="查看在推进的项目">
+        <b id="statDoing">0</b>
+        <span>在推进</span>
+      </div>
+      <div class="rail-stat is-alert" data-action="projects-filter" data-k="late" title="查看已逾期的项目">
+        <b id="statLate">0</b>
+        <span>已逾期</span>
+      </div>
+    </div>
+
+    <div class="rail-filter" id="railFilter"></div>
+
+    <div class="rail-list" id="railList"></div>
+
+    <div class="rail-foot">
+      <button class="rail-btn" data-action="settings">
+        <svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>设置与备份</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="btn btn-ghost only-narrow" data-action="toggle-rail" title="项目列表" style="padding:0 8px">☰</button>
+      <nav class="seg" id="segNav">
+        <button data-view="overview" class="on">总览</button>
+        <button data-view="projects">项目</button>
+        <button data-view="agenda">日程</button>
+        <button data-view="records">记录</button>
+      </nav>
+      <button class="searchbtn" id="searchBtn" title="搜索（Ctrl K）">
+        <svg viewBox="0 0 24 24" width="15" height="15"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>搜索项目、节点、记录</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <div class="spacer"></div>
+      <button class="btn btn-gold" data-action="quick-log" title="随时记一笔（Ctrl+Shift+L）">
+        <svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        记一笔
+      </button>
+      <button class="btn btn-ghost" data-action="new-node-quick" title="给当前项目加一个时间节点">＋ 节点</button>
+      <button class="btn btn-primary" data-action="new-project">
+        <svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        新建项目
+      </button>
+    </header>
+
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<div id="toastRoot" class="toast-root"></div>
+<div id="modalRoot" class="modal-root"></div>
+<div id="paletteRoot" class="palette-root"></div>
+
+<script src="js/ios-bridge.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views.js"></script>
+<script src="js/actions.js"></script>
+</body>
+</html>

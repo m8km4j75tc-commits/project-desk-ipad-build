@@ -1,0 +1,10 @@
+{
+  "appId": "com.workdesk.projectdesk",
+  "appName": "项目工作台",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#F4EFE6"
+  }
+}

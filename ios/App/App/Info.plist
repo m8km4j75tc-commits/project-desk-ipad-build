@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>AetherLink</string>
+	<string>项目工作台</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -26,10 +26,6 @@
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
-	<key>UIRequiredDeviceCapabilities</key>
-	<array>
-		<string>armv7</string>
-	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
@@ -45,56 +41,11 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>AetherLink需要您的语音识别权限，以便将您的语音转换为文字。</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>AetherLink需要访问您的麦克风，以便进行语音输入。</string>
-
-	<!-- Camera and Photo Library Permissions -->
-	<key>NSCameraUsageDescription</key>
-	<string>AetherLink需要访问您的相机，以便拍摄照片并添加到对话中。</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>AetherLink需要访问您的相册，以便选择照片并添加到对话中。</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>AetherLink需要访问您的相册，以便保存图片到相册。</string>
-
-	<!-- File Manager Permissions -->
-	<key>NSDocumentsFolderUsageDescription</key>
-	<string>AetherLink需要访问您的文档文件夹，以便管理和编辑文件。</string>
-	<key>NSDownloadsFolderUsageDescription</key>
-	<string>AetherLink需要访问您的下载文件夹，以便管理下载的文件。</string>
-	<key>NSDesktopFolderUsageDescription</key>
-	<string>AetherLink需要访问您的桌面文件夹，以便管理桌面文件。</string>
-	<key>NSRemovableVolumesUsageDescription</key>
-	<string>AetherLink需要访问外部存储设备，以便管理外部文件。</string>
-
-	<!-- Calendar Permissions -->
-	<!-- iOS 17+ 需要 -->
-	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>AetherLink需要访问您的日历以帮助您管理日程和事件</string>
-	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
-	<string>AetherLink需要访问您的日历以创建和修改事件</string>
-	<!-- iOS 13-16 需要 -->
-	<key>NSCalendarsUsageDescription</key>
-	<string>AetherLink需要访问您的日历以帮助您管理日程和事件</string>
-
-	<!-- Notification Permissions -->
-	<key>NSUserNotificationsUsageDescription</key>
-	<string>AetherLink需要发送通知权限以提醒您重要的事项和闹钟</string>
-
-	<!--  禁用 iOS WebView 的 CORS 检查 -->
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-		<key>NSAllowsLocalNetworking</key>
-		<true/>
-		<key>NSAllowsArbitraryLoadsInWebContent</key>
-		<true/>
-	</dict>
-
-	<!-- 启用 120Hz ProMotion 高刷新率支持 (仅 iPhone Pro 系列) -->
-	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 </dict>
 </plist>
